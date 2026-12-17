@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纺织品物理性能检测设备操作指南 — 课堂讲义</title>
+<style>
+
+:root{
+  --ink:#1c2733;
+  --ink-2:#455468;
+  --ink-3:#6b7a8d;
+  --line:#dde3ea;
+  --line-2:#eef1f5;
+  --bg:#f2f4f7;
+  --paper:#ffffff;
+
+  --direct:#1f4e79;      /* 主色 蓝 */
+  --direct-bg:#eef4fa;
+  --direct-soft:#c8d8e8;
+
+  --indirect:#1a6f5a;    /* 辅色 绿 */
+  --indirect-bg:#ecf6f2;
+  --indirect-soft:#bfe0d5;
+
+  --warn:#b5342a;        /* 安全警示 红 */
+  --warn-bg:#fdf1ef;
+
+  --gold:#8a6d1f;        /* 提示 金 */
+  --gold-bg:#fdf8ec;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:96px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",sans-serif;
+  font-size:17px;
+  line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============ 顶部条 ============ */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1320px; margin:0 auto; padding:10px 24px;
+  display:flex; align-items:center; gap:16px;
+}
+.topbar-title{font-size:15px; font-weight:700; letter-spacing:.02em; color:var(--direct)}
+.topbar-sub{font-size:12.5px; color:var(--ink-3); border-left:1px solid var(--line); padding-left:14px}
+.topbar-actions{margin-left:auto; display:flex; gap:8px}
+.btn{
+  font:inherit; font-size:12.5px; padding:5px 13px; border-radius:999px;
+  border:1px solid var(--line); background:#fff; color:var(--ink-2);
+  cursor:pointer; transition:.16s;
+}
+.btn:hover{border-color:var(--direct); color:var(--direct); background:var(--direct-bg)}
+a.btn{text-decoration:none; display:inline-flex; align-items:center; gap:5px; line-height:1.5}
+a.btn.back{border-color:var(--direct); color:var(--direct); background:var(--direct-bg); font-weight:700}
+a.btn.back:hover{background:var(--direct); color:#fff}
+.progress{height:3px; background:var(--line-2)}
+.progress-bar{height:100%; width:0; background:linear-gradient(90deg,var(--direct),var(--indirect)); transition:width .1s linear}
+
+/* ============ 布局 ============ */
+.shell{max-width:1320px; margin:0 auto; padding:0 24px 80px; display:grid; grid-template-columns:236px 1fr; gap:36px; align-items:start}
+
+/* ============ 侧栏导航 ============ */
+.nav{position:sticky; top:74px; padding:22px 0; max-height:calc(100vh - 90px); overflow-y:auto}
+.nav-h{font-size:11px; font-weight:700; letter-spacing:.14em; color:var(--ink-3); text-transform:uppercase; margin:0 0 10px 12px}
+.nav a{
+  display:block; font-size:14px; color:var(--ink-2); text-decoration:none;
+  padding:7px 12px; border-radius:8px; border-left:2px solid transparent;
+  transition:.14s; line-height:1.45;
+}
+.nav a:hover{background:#fff; color:var(--direct)}
+.nav a.on{background:#fff; color:var(--direct); font-weight:600; border-left-color:var(--direct); box-shadow:0 1px 3px rgba(31,78,121,.09)}
+.nav a .n{display:inline-block; width:20px; color:var(--ink-3); font-variant-numeric:tabular-nums; font-size:12px}
+.nav a.on .n{color:var(--direct)}
+.nav .sub{font-size:12.5px; padding-left:32px; color:var(--ink-3)}
+
+/* ============ 正文 ============ */
+main{min-width:0; padding-top:26px}
+section{
+  background:var(--paper); border:1px solid var(--line); border-radius:14px;
+  padding:32px 38px 36px; margin-bottom:26px;
+}
+h2{
+  font-size:23px; margin:0 0 6px; letter-spacing:.01em; line-height:1.4;
+  display:flex; align-items:baseline; gap:12px;
+}
+h2 .num{
+  font-size:13px; font-weight:700; color:#fff; background:var(--direct);
+  border-radius:6px; padding:2px 9px; letter-spacing:.04em; position:relative; top:-2px;
+  font-variant-numeric:tabular-nums;
+}
+h2.g .num{background:var(--indirect)}
+h2.k .num{background:var(--gold)}
+.lead{color:var(--ink-2); font-size:15.5px; margin:0 0 24px; padding-bottom:16px; border-bottom:1px dashed var(--line)}
+h3{font-size:18px; margin:30px 0 10px; color:var(--direct); letter-spacing:.01em}
+h3.g{color:var(--indirect)}
+h3::before{content:""; display:inline-block; width:4px; height:15px; background:currentColor; border-radius:2px; margin-right:9px; position:relative; top:1px}
+h4{font-size:16px; margin:22px 0 8px; color:var(--ink)}
+p{margin:10px 0}
+ul,ol{margin:10px 0; padding-left:24px}
+li{margin:6px 0}
+li strong{color:var(--ink); font-weight:700}
+.sub-list{margin:6px 0; list-style-type:circle}
+code{
+  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:.88em;
+  background:#f3f5f8; border:1px solid var(--line); border-radius:4px;
+  padding:1px 5px; color:#25476e;
+}
+
+/* ============ 卡片/提示 ============ */
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:18px 0}
+.card{border:1px solid var(--line); border-radius:10px; padding:16px 18px; background:#fcfdfe}
+.card h4{margin:0 0 8px; font-size:15.5px}
+.card p:last-child{margin-bottom:0}
+.card.d{border-color:var(--direct-soft); background:var(--direct-bg)}
+.card.g{border-color:var(--indirect-soft); background:var(--indirect-bg)}
+.card.k{border-color:#ecdcb0; background:var(--gold-bg)}
+.card.r{border-color:#f0cfca; background:var(--warn-bg)}
+
+.note{
+  border-radius:10px; padding:14px 18px; margin:18px 0; font-size:15.5px;
+  border:1px solid var(--line); background:#f8fafc;
+}
+.note.d{border-left:3px solid var(--direct); background:var(--direct-bg)}
+.note.g{border-left:3px solid var(--indirect); background:var(--indirect-bg)}
+.note.k{border-left:3px solid var(--gold); background:var(--gold-bg)}
+.note.r{border-left:3px solid var(--warn); background:var(--warn-bg)}
+.note-h{font-weight:700; font-size:14px; letter-spacing:.03em; margin-bottom:5px; display:block}
+.note.d .note-h{color:var(--direct)}
+.note.g .note-h{color:var(--indirect)}
+.note.k .note-h{color:var(--gold)}
+.note.r .note-h{color:var(--warn)}
+
+.tag{
+  display:inline-block; font-size:12px; padding:2px 9px; border-radius:999px;
+  border:1px solid var(--line); background:#fff; color:var(--ink-3); margin:0 5px 5px 0;
+}
+
+/* ============ 表格 ============ */
+.tw{overflow-x:auto; margin:16px 0; border:1px solid var(--line); border-radius:10px}
+table{border-collapse:collapse; width:100%; font-size:14.5px; background:#fff}
+th,td{padding:9px 13px; text-align:left; border-bottom:1px solid var(--line-2); vertical-align:top}
+thead th{background:#f6f8fb; font-weight:700; font-size:13.5px; color:var(--direct); border-bottom:1px solid var(--line); white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafcfe}
+
+/* ============ 设备照片 ============ */
+.fig{border:1px solid var(--line); border-radius:12px; background:#fff; padding:14px 16px 10px; margin:22px 0; overflow:hidden}
+.fig img{display:block; width:100%; height:auto; max-height:520px; object-fit:contain; border-radius:8px; background:#f8fafc}
+.figcap{font-size:13px; color:var(--ink-3); margin:9px 2px 4px; line-height:1.68}
+.figcap b{color:var(--ink-2)}
+
+/* ============ 封面 ============ */
+.cover{
+  background:var(--paper); border:1px solid var(--line); border-radius:14px;
+  padding:46px 46px 40px; margin-bottom:26px; position:relative; overflow:hidden;
+}
+.cover::after{
+  content:""; position:absolute; right:-80px; top:-80px; width:340px; height:340px;
+  border-radius:50%; background:radial-gradient(circle at 30% 70%,rgba(31,78,121,.09),rgba(26,111,90,.05) 55%,transparent 72%);
+}
+.cover .kicker{font-size:12.5px; letter-spacing:.2em; color:var(--indirect); font-weight:700; text-transform:uppercase}
+.cover h1{font-size:35px; margin:14px 0 4px; letter-spacing:.01em; line-height:1.32}
+.cover h1 .a{color:var(--direct)} .cover h1 .b{color:var(--indirect)}
+.cover .sub{font-size:16.5px; color:var(--ink-2); margin:12px 0 0; max-width:700px}
+.cover .meta{
+  margin-top:26px; padding-top:18px; border-top:1px solid var(--line);
+  display:flex; flex-wrap:wrap; gap:10px 26px; font-size:13.5px; color:var(--ink-3);
+}
+.cover .meta b{color:var(--ink-2); font-weight:600}
+.cover .tags{margin-top:20px}
+
+footer{
+  max-width:1320px; margin:0 auto; padding:22px 24px 60px;
+  font-size:13px; color:var(--ink-3); border-top:1px solid var(--line);
+}
+
+/* ============ 投影增强 ============ */
+body.proj{font-size:19px}
+body.proj .topbar-title{font-size:16px}
+body.proj .topbar-sub{font-size:13.5px}
+body.proj section{padding:38px 44px 42px}
+body.proj h2{font-size:27px}
+body.proj h3{font-size:21px}
+body.proj h4{font-size:18px}
+body.proj .lead{font-size:17px}
+body.proj p{line-height:1.85}
+body.proj .note{font-size:17px}
+body.proj .card{font-size:16.5px}
+body.proj .figcap{font-size:14.5px}
+body.proj .nav a{font-size:15px}
+
+/* ============ 响应式 ============ */
+@media (max-width:1000px){
+  .shell{grid-template-columns:1fr; gap:0}
+  .nav{position:static; max-height:none; border-bottom:1px solid var(--line); padding:14px 0 18px}
+  .nav a{display:inline-block; margin:0 6px 6px 0}
+  .grid2{grid-template-columns:1fr}
+  section{padding:24px 20px 28px}
+  .cover{padding:32px 24px}
+  .cover h1{font-size:27px}
+  .topbar-sub{display:none}
+}
+
+/* ============ 打印 ============ */
+@media print{
+  :root{--bg:#fff}
+  body{font-size:11.5pt; background:#fff}
+  .topbar,.nav,.topbar-actions,footer .noprint{display:none !important}
+  .shell{display:block; max-width:none; padding:0}
+  section,.cover{border:none; border-radius:0; padding:0 0 18px; margin:0 0 20px; break-inside:auto; box-shadow:none}
+  h2,h3{break-after:avoid}
+  .card,.note,.fig,table{break-inside:avoid}
+  .fig img{max-height:340px}
+  .cover::after{display:none}
+  a{color:inherit; text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-title">纺织品物理性能检测设备操作指南</div>
+    <div class="topbar-sub">硬挺度 · 耐磨耗 · 起毛起球 · 静电</div>
+    <div class="topbar-actions">
+      <a class="btn back" href="index.html" title="返回专题目录">← 返回目录</a>
+      <button class="btn" id="btnProj" onclick="document.body.classList.toggle('proj')">投影增强</button>
+      <button class="btn" onclick="window.print()">打印 / 导出 PDF</button>
+      <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到顶部</button>
+    </div>
+  </div>
+  <div class="progress"><div class="progress-bar" id="pbar"></div></div>
+</div>
+
+<div class="shell">
+
+  <nav class="nav" id="nav">
+    <p class="nav-h">本讲目录</p>
+    <a href="#cover"><span class="n">00</span>实验前必读</a>
+    <a href="#device-1"><span class="n">01</span>织物硬挺度仪</a>
+    <a href="#device-2"><span class="n">02</span>织物耐磨耗试验机</a>
+    <a href="#device-3"><span class="n">03</span>织物起毛起球仪</a>
+    <a href="#device-4"><span class="n">04</span>YG401 静电测试仪</a>
+    <a class="sub" href="#device-4-prep">· 实验前准备与面板设定</a>
+    <a class="sub" href="#device-4-run">· 装样与测试流程</a>
+    <a href="#checklist"><span class="n">05</span>操作自查清单</a>
+  </nav>
+
+  <main>
+
+  <!-- ========== 封面 ========== -->
+  <section class="cover" id="cover">
+    <div class="kicker">Textile Testing · 实验操作指南</div>
+    <h1>纺织品<span class="a">物理性能</span>检测设备<br>四台标准仪器的<span class="b">规范操作</span></h1>
+    <p class="sub">本讲按“用途—准备—设定—测试—收尾”的顺序，梳理实验室四台常用物理性能检测设备的操作要点。每台仪器都给出可照做的步骤与关键参数，并附实拍照片便于对照面板。</p>
+    <div class="meta">
+      <span><b>适用对象：</b>服装设计与工程专业本科生</span>
+      <span><b>配套单元：</b>织物性能测试实验</span>
+      <span><b>授课：</b>梁帅童 · 上海工程技术大学纺织服装学院</span>
+    </div>
+    <div class="tags">
+      <span class="tag">GB/T 18318.1</span>
+      <span class="tag">GB/T 21196 系列</span>
+      <span class="tag">圆轨迹摩擦法</span>
+      <span class="tag">高压电场感应法</span>
+    </div>
+    <div class="note d" style="margin-bottom:0">
+      <span class="note-h">上机前先做三件事</span>
+      核对试样尺寸与数量、确认仪器已调湿平衡并处于水平稳固状态、阅读对应标准与设备铭牌参数。带高压或旋转部件的仪器，未断电前不得伸手进入工作区。
+    </div>
+  </section>
+
+  <!-- ========== 设备1：硬挺度仪 ========== -->
+  <section id="device-1">
+    <h2><span class="num">01</span>YG(B)022E 全自动织物硬挺度仪</h2>
+    <p class="lead">斜面悬臂梁法　|　参考标准：GB/T 18318.1　|　测的是织物“自己能撑出多长”。</p>
+
+    <div class="note d">
+      <span class="note-h">用途</span>
+      测定织物的抗弯长度和抗弯刚度，评估织物挺括程度。
+    </div>
+
+    <h3>操作步骤</h3>
+    <ol>
+      <li><strong>试样准备：</strong>按标准裁样（常见尺寸 25 mm × 250 mm），径向和纬向各准备数块；试样需调湿平衡，并避开折痕与布边。</li>
+      <li><strong>开机与参数设置：</strong>打开电源，在触摸屏上设置试样编号、数量、克重、测试角度（如 41.5°、43°、45°）以及推进速度。</li>
+      <li><strong>装样定位：</strong>将试样平铺于工作台上，使试样前端与托板前端边缘对齐，压板牢固夹持试样。</li>
+      <li><strong>启动测试：</strong>点击屏幕“启动”或机箱上的“启动”按键，推进板带动试样匀速向前移动；当织物自由端在自重下下垂接触斜面检测线时，仪器自动停止并记录伸出长度。</li>
+      <li><strong>数据与收尾：</strong>测试完成后系统自动计算抗弯刚度，可在界面查询并打印数据；取下样品后清理台面并关闭电源。</li>
+    </ol>
+
+    <div class="note k">
+      <span class="note-h">容易出错的地方</span>
+      试样前端未与托板边缘对齐，会直接改变伸出长度的起点；角度设定一旦更换，同批数据不能混在一起比较。
+    </div>
+  </section>
+
+  <!-- ========== 设备2：耐磨耗试验机 ========== -->
+  <section id="device-2">
+    <h2 class="g"><span class="num">02</span>织物耐磨耗试验机</h2>
+    <p class="lead">马丁代尔法 / Taber 磨耗法　|　参考标准：GB/T 21196 系列　|　测的是织物“能磨多少次”。</p>
+
+    <div class="note d">
+      <span class="note-h">用途</span>
+      测定织物抵抗摩擦磨损的能力。
+    </div>
+
+    <div class="fig">
+      <img src="device-2-abrasion.jpg" alt="织物耐磨耗试验机实拍：带计数与调速面板的磨耗试验机" loading="lazy">
+      <p class="figcap"><b>图 2-1</b>　实验室织物耐磨耗试验机。面板左侧为摩擦次数设定与计数显示，中部为调速旋钮，右侧为电源开关；试样安装在上方圆形夹持盘内。</p>
+    </div>
+
+    <h3>操作步骤</h3>
+    <ol>
+      <li><strong>装样与调压：</strong>将裁好的圆形试样（通常直径 125 mm 左右）中心剪开小孔，固定在底盘上并用夹布环旋紧展平，确保张力均匀。</li>
+      <li><strong>设定磨料与负载：</strong>装好所需的摩擦砂轮或磨料，按标准挂上对应配重砝码（常见 125 g、250 g、500 g、1000 g 等），并调节吸尘管高度，通常距试样表面 1～1.5 mm。</li>
+      <li><strong>参数设定与清零：</strong>开启设备电源与吸尘装置，在控制面板上通过按键设定测试转速（如 60 rpm）和摩擦转数，按“CLR”键将实际计数器归零。</li>
+      <li><strong>启动与终点判定：</strong>按下“启动 / Run”键开始摩擦；测试中随时观察织物表面，若纱线断裂或达到预定循环次数，按“停止 / Stop”键停机。</li>
+      <li><strong>结束复位：</strong>记录实际磨损次数或计算质量损失；抬起加压臂，取下旧样后清理磨轮与台面。</li>
+    </ol>
+
+    <div class="note k">
+      <span class="note-h">读数提示</span>
+      计数器显示的是实际摩擦次数（ACT. TIMES），设定值（TMS）只是目标；终点应以试样实际破洞或预设次数为准，并保留原始读数。
+    </div>
+  </section>
+
+  <!-- ========== 设备3：起毛起球仪 ========== -->
+  <section id="device-3">
+    <h2 class="g"><span class="num">03</span>织物起毛起球仪</h2>
+    <p class="lead">圆轨迹摩擦法　|　尼龙刷起毛 / 磨料起球　|　测的是织物“起不起球”。</p>
+
+    <div class="note d">
+      <span class="note-h">用途</span>
+      通过圆轨迹摩擦模拟织物在穿着过程中的起毛起球现象，并评定等级。
+    </div>
+
+    <div class="fig">
+      <img src="device-3-pilling.jpg" alt="织物起毛起球仪实拍：双工位圆盘式起毛起球仪及控制面板" loading="lazy">
+      <p class="figcap"><b>图 3-1</b>　实验室织物起毛起球仪。左侧圆盘为尼龙刷起毛工位，右侧圆盘为磨料起球工位；面板依次为计数显示、清零（RESET）、启动（START）、停止（STOP）与电源（POWER）。</p>
+    </div>
+
+    <h3>操作步骤</h3>
+    <ol>
+      <li><strong>试样装夹：</strong>将试样裁至规定面积（约 100 cm²），平整牢固地夹入上夹头，保证表面绷紧无褶皱。</li>
+      <li><strong>选择测试模式与载荷：</strong>
+        <ul class="sub-list">
+          <li><strong>起毛试验：</strong>将上磨头压在旋转的尼龙毛刷盘上。</li>
+          <li><strong>起球试验：</strong>按要求加装规定砝码，并将回转托盘转动 180° 至磨料盘工作位。</li>
+        </ul>
+      </li>
+      <li><strong>设置次数与清零：</strong>在 CG4 数显计数器上按“SET”，输入标准要求的预置摩擦次数，并按机箱上的“清零（RESET）”使显示归零。</li>
+      <li><strong>启动测试：</strong>放下夹头使试样贴合磨面，按下“启动（START）”键运转；仪器达到设定次数后自动停机。</li>
+      <li><strong>取出评级：</strong>翻起夹头取下试样，在标准光源箱内与标准样照对比，评定起毛起球等级。</li>
+    </ol>
+
+    <div class="note k">
+      <span class="note-h">评级要点</span>
+      评级时只看试样表面的毛球状态，不把起毛阶段的绒毛密度混入判定；同一试样需正反面分别观察，多人评级取平均值。
+    </div>
+  </section>
+
+  <!-- ========== 设备4：静电测试仪 ========== -->
+  <section id="device-4">
+    <h2><span class="num">04</span>YG401 织物感应式静电测试仪</h2>
+    <p class="lead">高压电场感应法　|　宁波纺织仪器厂　|　测的是电荷“峰值有多高、消散有多快”。</p>
+
+    <div class="note d">
+      <span class="note-h">用途</span>
+      测量织物在高压电场下的静电电压峰值和静电半衰期，以评估其抗静电性能。核心原理是让试样在高压电场中带电，然后测量电荷消散的速度。
+    </div>
+
+    <div class="fig">
+      <img src="device-4-static.jpg" alt="YG401 织物感应式静电测试仪实拍：蓝色高压控制面板与转台" loading="lazy">
+      <p class="figcap"><b>图 4-1</b>　YG401 织物感应式静电测试仪。左侧为静电压显示表，中部为加压/衰减时间继电器与高压、电机控制按钮，右侧为高压显示、调节旋钮及总电源开关；三块试样夹装在此页上方转台内。</p>
+    </div>
+
+    <h3 id="device-4-prep">实验前准备</h3>
+    <ol>
+      <li><strong>试样准备：</strong>裁取 <strong>3 块</strong>尺寸为 <strong>60 mm × 80 mm</strong> 的试样。测试前需在标准环境下调湿平衡，或按标准进行预干燥处理。</li>
+      <li><strong>环境检查：</strong>确保实验室环境通常为温度 <strong>20 ± 2 ℃</strong>、相对湿度 <strong>30%～40%</strong>；环境湿度过高会严重影响测试结果。</li>
+    </ol>
+
+    <h3>面板参数设定</h3>
+    <ol>
+      <li><strong>开机与高压设置：</strong>打开右下角的<strong>“总电源开关”</strong>。旋转右侧<strong>“高压调节（KV）”</strong>旋钮，观察<strong>“高压显示（KV）”</strong>窗口，将电压调至 <strong>10 kV</strong>。</li>
+      <li><strong>模式选择：</strong>将面板中部的开关拨至<strong>“定压”</strong>档位（通常测试采用定压法）。</li>
+      <li><strong>时间设定：</strong>在“加压时间”和“衰减时间”两个时间继电器上，设定加压时间为 <strong>30 s</strong>。衰减时间需设置得足够长，以确保完整记录衰减过程。</li>
+      <li><strong>衰减系数设置：</strong>在左侧“静电压显示表”上，将衰减倍率设定为 <strong>0.5</strong>（代表半衰期电压）；数字可通过表盘下方的“SET”“▲”“▼”等按键调整。</li>
+    </ol>
+
+    <h3 id="device-4-run">装样与测试流程</h3>
+    <ol>
+      <li><strong>安装试样：</strong>旋松转台中心的固定旋钮，将 3 块试样分别夹在转台的三个夹块上，然后旋紧旋钮固定，确保试样平整无褶皱。</li>
+      <li><strong>调整电极位置：</strong>将高压放电头和静电测试头推到转台上方对准试样；标准要求放电针距试样表面 <strong>20 mm</strong>，感应电极距试样表面 <strong>15 mm</strong>。</li>
+      <li><strong>清零：</strong>按下红色<strong>“清除”</strong>按钮，使“衰减静电压”显示归零。</li>
+      <li><strong>启动测试：</strong>
+        <ul class="sub-list">
+          <li>按下绿色<strong>“电机开”</strong>按钮，转台开始旋转（转速通常为 <strong>1500 r/min</strong>）。</li>
+          <li>待转速稳定后，按下绿色<strong>“高压开”</strong>按钮，开始放电加电。</li>
+        </ul>
+      </li>
+      <li><strong>记录数据：</strong>
+        <ul class="sub-list">
+          <li><strong>加压阶段（30 s）：</strong>观察“感应/摩擦静电压”显示屏，数值持续上升至峰值并稳定，<strong>记录该峰值电压</strong>。</li>
+          <li><strong>衰减阶段：</strong>30 s 后高压自动关闭，“衰减静电压”开始下降；仪器自动计时，当数值降至峰值一半时计时停止并锁定读数，蜂鸣器提示。<strong>记录“衰减时间”</strong>，即<strong>静电半衰期</strong>。</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h3>结束与复位</h3>
+    <ol>
+      <li>记录数据后，按下红色<strong>“清除”</strong>按钮，使蜂鸣器停止并复位仪器。</li>
+      <li>关闭“高压开”“电机开”及总电源开关，取下试样并清理设备。</li>
+    </ol>
+
+    <div class="note r">
+      <span class="note-h">⚠️ 安全警告（当心触电）</span>
+      设备带有高压电，面板上有“当心触电”警告标志。操作时请勿触摸电极或高压部分；仪器必须可靠接地。
+    </div>
+
+    <div class="note k">
+      <span class="note-h">📌 补充注意事项</span>
+      通常需要对 3 块试样分别测试，取平均值作为最终结果；湿度变化会明显改变半衰期，记录数据时一并写下当时温湿度。
+    </div>
+  </section>
+
+  <!-- ========== 自查清单 ========== -->
+  <section id="checklist">
+    <h2 class="k"><span class="num">05</span>操作自查清单</h2>
+    <p class="lead">离开实验室前，用这张表复核一遍。</p>
+
+    <div class="grid2">
+      <div class="card d">
+        <h4>试样与记录</h4>
+        <p>尺寸、方向、数量符合标准；编号与测试条件一一对应；峰值、半衰期、摩擦次数等原始读数已抄录。</p>
+      </div>
+      <div class="card g">
+        <h4>参数设置</h4>
+        <p>角度、转速、压力、电压、加压时间按标准设定；计数器已清零；同批试样使用同一组参数。</p>
+      </div>
+      <div class="card k">
+        <h4>安全状态</h4>
+        <p>高压设备接地可靠；旋转部件停稳后才取放试样；电源已依次关闭，台面与磨料清理完毕。</p>
+      </div>
+      <div class="card r">
+        <h4>异常处置</h4>
+        <p>出现异味、异响、读数跳变立即停机并报告指导教师；不带故障继续测试，也不自行拆修。</p>
+      </div>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>仪器</th><th>核心输出</th><th>关键设定</th><th>常见误差来源</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>YG(B)022E 硬挺度仪</td><td>抗弯长度、抗弯刚度</td><td>测试角度、推进速度</td><td>试样前端未对齐、折痕</td></tr>
+          <tr><td>耐磨耗试验机</td><td>磨损次数、质量损失</td><td>配重、转速、吸尘管高度</td><td>张力不均、磨料安装偏斜</td></tr>
+          <tr><td>织物起毛起球仪</td><td>起毛起球等级</td><td>摩擦次数、砝码</td><td>夹样起皱、评级光源不一致</td></tr>
+          <tr><td>YG401 静电测试仪</td><td>峰值电压、静电半衰期</td><td>10 kV、30 s、电极间距</td><td>环境湿度、试样未调湿</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  <p style="margin:0 0 6px">纺织品物理性能检测设备操作指南 · 硬挺度 / 耐磨耗 / 起毛起球 / 静电 ｜ 配套单元：织物性能测试实验</p>
+  <p style="margin:0 0 6px">授课：梁帅童 · 上海工程技术大学纺织服装学院</p>
+  <p style="margin:0; color:#8a949f">设备照片为实验室实拍，与页面一同提供；页面本身不引用外部资源，断网亦可正常阅读。</p>
+</footer>
+
+<script>
+/* ================= 阅读进度 ================= */
+(function(){
+  var bar = document.getElementById('pbar');
+  function upd(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+    if (bar) bar.style.width = Math.max(0, Math.min(100, p)) + '%';
+  }
+  window.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd);
+  upd();
+})();
+
+/* ================= 导航高亮 ================= */
+(function(){
+  var LINE = 120;
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var map = {}, order = [];
+  links.forEach(function(a){
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) !== '#') return;
+    var el = document.getElementById(href.slice(1));
+    if (el){ map[el.id] = a; order.push(el); }
+  });
+  if (!order.length) return;
+  function setOn(el){
+    links.forEach(function(a){ a.classList.remove('on'); });
+    var a = map[el.id];
+    if (a) a.classList.add('on');
+  }
+  function upd(){
+    var y = window.scrollY + LINE, cur = order[0];
+    for (var i = 0; i < order.length; i++){
+      if (order[i].offsetTop <= y) cur = order[i];
+    }
+    setOn(cur);
+  }
+  window.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd);
+  upd();
+})();
+</script>
+</body>
+</html>
